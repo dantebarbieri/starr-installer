@@ -1,0 +1,19 @@
+{
+  "trash_id": "homeserver-high-frame-rate",
+  "trash_scores": {
+    "default": 0
+  },
+  "name": "High Frame Rate",
+  "includeCustomFormatWhenRenaming": true,
+  "specifications": [
+    {
+      "name": "48fps or higher",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?i)(?<![a-z0-9])(?:(?:48|50|59[ ._]?94|60|120)[ ._-]?fps|HFR|High[ ._-]Frame[ ._-]Rate)(?![a-z0-9])"
+      }
+    }
+  ]
+}

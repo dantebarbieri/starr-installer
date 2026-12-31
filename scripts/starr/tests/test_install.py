@@ -942,6 +942,11 @@ class DockerIntegration(unittest.TestCase):
                     profiles = api.request("/qualityprofile")
                     naming = api.request("/config/naming")
                     if app == "radarr":
+                        for profile in profiles:
+                            if profile["name"] in expected:
+                                scores = {x["name"]: x["score"] for x in profile["formatItems"]}
+                                self.assertEqual(scores["AI Upscale"], -100000)
+                                self.assertEqual(scores["High Frame Rate"], 0)
                         self.assertTrue(naming["renameMovies"])
                         self.assertIn("tmdb", naming["movieFolderFormat"].lower())
                     else:

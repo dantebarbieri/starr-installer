@@ -60,8 +60,10 @@ builds. Recreate the container to update bundled files.
 ## Public profile policy
 
 Homeserver remains the authoritative policy source. Releases contain exactly
-seven public files pinned to a full commit, recorded with SHA-256 hashes and
+nine public files pinned to full commits, recorded with SHA-256 hashes and
 Recyclarr **8.8.0** in [provenance.json](recyclarr-configs/provenance.json).
+`settings.yml` stays at an older commit (`file_commits`) because homeserver's
+current version needs Recyclarr 9; drop that pin when upgrading the image.
 The initial extraction is also recorded in [migration-source.json](migration-source.json).
 That handoff recorded Windows checkout bytes; the released pin is refreshed from
 the same commit's upstream blobs, with exact bytes preserved by `.gitattributes`.
