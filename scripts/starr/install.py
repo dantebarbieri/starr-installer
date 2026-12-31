@@ -46,7 +46,11 @@ PROFILE_FILES = (
     "recyclarr-configs/includes/radarr/quality-profiles.yml",
     "recyclarr-configs/includes/radarr/custom-formats.yml",
     "recyclarr-configs/custom-formats/english-anime-audio.json",
+    "recyclarr-configs/custom-formats/ai-upscale.json",
+    "recyclarr-configs/custom-formats/high-frame-rate.json",
 )
+# Newer homeserver settings use Recyclarr 9's `server` section, which 8.8 cannot parse.
+PROFILE_FILE_COMMITS = {"recyclarr-configs/settings.yml": "0f0a772ccb65ae48be9ff1d870d818b9399c33d3"}
 PROFILE_PROVENANCE = "recyclarr-configs/provenance.json"
 APP_LABELS = {name: name.capitalize() for name in PORTS}
 APP_LABELS.update(qbittorrent="qBittorrent", sabnzbd="SABnzbd", slskd="slskd", seerr="Seerr")
@@ -72,6 +76,7 @@ def verify_profile_snapshot(source, contents=None):
             not isinstance(manifest.get("commit"), str) or
             not re.fullmatch(r"[0-9a-f]{40}", manifest["commit"]) or
             manifest.get("recyclarr_version") != RECYCLARR_VERSION or
+            manifest.get("file_commits") != PROFILE_FILE_COMMITS or
             not isinstance(manifest.get("profiles"), dict) or
             set(manifest["profiles"]) != set(PROFILE_FILES)):
         raise ValueError("Invalid profile provenance or Recyclarr version policy.")

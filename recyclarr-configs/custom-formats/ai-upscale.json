@@ -1,0 +1,28 @@
+{
+  "trash_id": "homeserver-ai-upscale",
+  "trash_scores": {
+    "default": -100000
+  },
+  "name": "AI Upscale",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "AI label after the year",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?i)(?<=(?<!\\d)(?:19|20)\\d{2}(?!\\d).*)(?<![a-z0-9-])AI(?:[ ._-]*(?:UP|US|UPS|Upscaled?|Enhanced?))?(?![a-z0-9])(?![ ._-]*Subs?(?![a-z]))"
+      }
+    },
+    {
+      "name": "Marjenbo",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?i)(?<![a-z0-9])Marjenbo(?![a-z0-9])"
+      }
+    }
+  ]
+}

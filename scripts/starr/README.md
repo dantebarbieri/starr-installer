@@ -214,8 +214,9 @@ software transcoding; configure your particular GPU separately.
   naming matches the homeserver: artist folders, album/year directories and
   numbered titles, with disc numbers for multi-disc albums.
 - The complete [public Recyclarr snapshot](../../recyclarr-configs/provenance.json):
-  30 profiles per app, TRaSH custom formats, naming, size limits, and the local
-  English-anime-audio provider. Initial sync requires explicit wizard consent.
+  30 profiles per app, TRaSH custom formats, naming, size limits, and local
+  formats that require English audio for anime dubs, reject AI-upscaled movies
+  and tag high-frame-rate movies without penalizing them. Initial sync requires explicit wizard consent.
   The Recyclarr image is pinned to 8.8.0 and subsequently syncs daily.
 - Fresh Jellyfin administrator setup using the generated `username`/`password`
   in state.json, and Movies, TV and Music libraries under `/data/media/`.

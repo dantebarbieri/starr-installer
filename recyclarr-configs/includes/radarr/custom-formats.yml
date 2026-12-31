@@ -216,6 +216,7 @@ custom_formats:
       - 0a3f082873eb454bde444150b70253cc # Extras
       - b8cd450cbfa689c0259a01d9e29ba3d6 # 3D
       - bfd8eb01832d646a0a89c4deb46f8564 # Upscaled
+      - homeserver-ai-upscale # AI Upscale
     assign_scores_to:
       - name: SD - 480p Anime
       - name: SD - 576p Anime
@@ -286,6 +287,7 @@ custom_formats:
       - dc98083864ea246d05a42df0d05f81cc # x265 (HD)
       - b8cd450cbfa689c0259a01d9e29ba3d6 # 3D
       - bfd8eb01832d646a0a89c4deb46f8564 # Upscaled
+      - homeserver-ai-upscale # AI Upscale
       - 0a3f082873eb454bde444150b70253cc # Extras
       - cae4ca30163749b891686f95532519bd # AV1
 
@@ -374,6 +376,7 @@ custom_formats:
       - dc98083864ea246d05a42df0d05f81cc # x265 (HD)
       - b8cd450cbfa689c0259a01d9e29ba3d6 # 3D
       - bfd8eb01832d646a0a89c4deb46f8564 # Upscaled
+      - homeserver-ai-upscale # AI Upscale
       - 0a3f082873eb454bde444150b70253cc # Extras
       - cae4ca30163749b891686f95532519bd # AV1
 
@@ -389,3 +392,12 @@ custom_formats:
   - trash_ids:
       - 923b6abef9b17f937fab56cfcf89e1f1 # DV (w/o HDR fallback)
     assign_scores_to: *uhd_profiles
+
+  # High frame rate is legitimate when a movie was mastered that way, so it is
+  # tagged for review rather than penalized. AI Upscale rejects fake 60fps.
+  - trash_ids:
+      - homeserver-high-frame-rate # High Frame Rate
+    assign_scores_to: *non_anime_profiles
+  - trash_ids:
+      - homeserver-high-frame-rate # High Frame Rate
+    assign_scores_to: *anime_profiles_score0

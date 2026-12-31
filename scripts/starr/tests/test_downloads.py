@@ -149,6 +149,7 @@ class ReleaseTests(unittest.TestCase):
         original = json.loads(contents[installer.PROFILE_PROVENANCE])
         for manifest in ([], {**original, "commit": "main"}, {**original, "commit": []},
                          {**original, "recyclarr_version": "latest"},
+                         {**original, "file_commits": {}},
                          {**original, "profiles": {}}, {**original, "profiles": []},
                          {**original, "profiles": {**original["profiles"], "secrets.yml": "0" * 64}}):
             with self.subTest(manifest=manifest):
@@ -161,10 +162,11 @@ class ReleaseTests(unittest.TestCase):
         requested = []
 
         def fetch(url, timeout):
-            prefix = f"https://raw.githubusercontent.com/dantebarbieri/homeserver/{commit}/"
+            prefix = "https://raw.githubusercontent.com/dantebarbieri/homeserver/"
             self.assertTrue(url.startswith(prefix))
-            name = url.removeprefix(prefix)
+            source, name = url.removeprefix(prefix).split("/", 1)
             self.assertIn(name, installer.PROFILE_FILES)
+            self.assertEqual(source, installer.PROFILE_FILE_COMMITS.get(name, commit))
             requested.append(name)
             return io.BytesIO((SOURCE / name).read_bytes())
 

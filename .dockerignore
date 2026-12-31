@@ -19,3 +19,5 @@
 !recyclarr-configs/includes/radarr/custom-formats.yml
 !recyclarr-configs/custom-formats/
 !recyclarr-configs/custom-formats/english-anime-audio.json
+!recyclarr-configs/custom-formats/ai-upscale.json
+!recyclarr-configs/custom-formats/high-frame-rate.json

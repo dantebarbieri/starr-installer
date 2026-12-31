@@ -10,7 +10,8 @@ import sys
 import urllib.error
 import urllib.request
 
-from install import PROFILE_FILES, PROFILE_PROVENANCE, RECYCLARR_VERSION, verify_profile_snapshot
+from install import (PROFILE_FILE_COMMITS, PROFILE_FILES, PROFILE_PROVENANCE, RECYCLARR_VERSION,
+                     verify_profile_snapshot)
 
 
 def refresh(root, commit):
@@ -18,14 +19,15 @@ def refresh(root, commit):
         raise ValueError("Refresh requires a full lowercase 40-character homeserver commit SHA.")
     contents = {}
     for name in PROFILE_FILES:
-        url = f"https://raw.githubusercontent.com/dantebarbieri/homeserver/{commit}/{name}"
+        source = PROFILE_FILE_COMMITS.get(name, commit)
+        url = f"https://raw.githubusercontent.com/dantebarbieri/homeserver/{source}/{name}"
         with urllib.request.urlopen(url, timeout=60) as response:
             data = response.read(1024 * 1024 + 1)
         if len(data) > 1024 * 1024:
             raise ValueError(f"Profile exceeds 1 MiB: {name}")
         contents[name] = data
     manifest = {"repository": "dantebarbieri/homeserver", "commit": commit,
-                "recyclarr_version": RECYCLARR_VERSION,
+                "recyclarr_version": RECYCLARR_VERSION, "file_commits": PROFILE_FILE_COMMITS,
                 "profiles": {name: hashlib.sha256(data).hexdigest() for name, data in contents.items()}}
     contents[PROFILE_PROVENANCE] = (json.dumps(manifest, indent=2) + "\n").encode()
     verify_profile_snapshot(root, contents)
